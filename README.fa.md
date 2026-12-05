@@ -1,3 +1,5 @@
+<p align="center"><a href="https://mrzroot.github.io/whystale/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="whystale (چرا کهنه است): Stale-state detection" width="100%"></picture></a></p>
+
 <div dir="rtl">
 
 # whystale

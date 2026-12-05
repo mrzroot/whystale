@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/banner.svg" alt="whystale: Changed the code but it still acts old? Find what is stale." width="100%"></p>
+<p align="center"><a href="https://mrzroot.github.io/whystale/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="whystale: Changed the code but it still acts old? Find what is stale." width="100%"></picture></a></p>
 
 <p align="center">
   <a href="https://github.com/mrzroot/whystale/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/mrzroot/whystale?style=flat-square"></a>
