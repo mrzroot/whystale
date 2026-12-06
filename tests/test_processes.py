@@ -251,9 +251,13 @@ def test_process_title_rewrite_is_split_into_words(tmp_path):
     # node's process.title overwrites the whole command line with one string (what `npm exec vite` does)
     p = subprocess.Popen(["node", "-e", "process.title='npm exec vite --port 5199'; setTimeout(()=>{},60000)"], cwd=str(tmp_path))
     try:
-        time.sleep(0.6)
-        table = {x.pid: x for x in procs.list_processes_linux()}
-        assert table[p.pid].argv[:3] == ["npm", "exec", "vite"] and table[p.pid].argv[-1] == "5199"
+        deadline = time.monotonic() + 10  # node may take longer than a fixed sleep to start on a busy runner
+        while True:
+            argv = {x.pid: x for x in procs.list_processes_linux()}[p.pid].argv
+            if argv[:1] != ["node"] or time.monotonic() > deadline:
+                break
+            time.sleep(0.1)
+        assert argv[:3] == ["npm", "exec", "vite"] and argv[-1] == "5199"
     finally:
         p.kill()
         p.wait()
