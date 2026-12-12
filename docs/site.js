@@ -99,7 +99,7 @@
     var tlHtml = '';
     D.rows.forEach(function (r) {
       var w = Math.round(100 * Math.log10(r.secs + 1) / Math.log10(7201));
-      tlHtml += '<div class="tl-row"><h4>' + esc(r.kind) + ' <span>· STALE</span></h4><p>' + esc(r.subject) + '</p>' +
+      tlHtml += '<div class="tl-row"><h3>' + esc(r.kind) + ' <span>· STALE</span></h3><p>' + esc(r.subject) + '</p>' +
         '<div class="tl-bar" aria-hidden="true"><span class="pt" style="inset-inline-start:2%"></span><span class="seg" data-w="' + Math.max(8, w - 6) + '" style="inset-inline-start:2%"></span><span class="pt e" data-x="' + (2 + Math.max(8, w - 6)) + '"></span>' +
         '<small style="inset-inline-start:2%">' + esc(r.from) + '</small><small class="r" style="inset-inline-start:2%">' + esc(r.to) + '</small></div>' +
         '<p style="margin:8px 0 0">' + esc(r.why) + '</p><div class="tl-fix">fix  ' + esc(r.fix) + '</div></div>';
